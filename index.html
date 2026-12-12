@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ROHTO-MENTHOLATUM (MYANMAR) - Sales Team Management System</title>
+  <style>
+    :root {
+      --btn-bg: #0066b2;
+      --btn-bg-hover: #005391;
+      --btn-bg-active: #004376;
+      --font-color: #ffffff;
+      --font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      background-color: #092c7a;
+      color: var(--font-color);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Desktop shows centered 9:16 stage; Mobile fills full viewport cleanly */
+    .stage-wrapper {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1749b8 0%, #071e59 100%);
+    }
+
+    .screen-frame {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 44px 28px 26px;
+      background:
+        radial-gradient(circle at 18% 88%, rgba(7, 52, 168, 0.92) 0%, rgba(7, 52, 168, 0) 48%),
+        radial-gradient(circle at 86% 24%, rgba(56, 132, 244, 0.45) 0%, rgba(56, 132, 244, 0) 46%),
+        linear-gradient(180deg, #1652c8 0%, #0c44b8 38%, #0a58d6 68%, #106ae8 100%);
+    }
+
+    @media (min-width: 640px) {
+      .stage-wrapper {
+        padding: 24px 16px;
+      }
+
+      .screen-frame {
+        width: min(430px, 100vw);
+        aspect-ratio: 1179 / 2556;
+        min-height: unset;
+        max-height: 92dvh;
+        border-radius: 28px;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+        padding: clamp(28px, 6%, 48px) clamp(22px, 6.5%, 34px) clamp(18px, 4%, 28px);
+      }
+    }
+
+    /* Top Brand Section */
+    .brand-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: clamp(16px, 5vh, 52px);
+      z-index: 2;
+    }
+
+    .tagline {
+      font-size: clamp(13px, 3.3vw, 15px);
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .rohto-wordmark {
+      font-size: clamp(38px, 10vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .emblem-box {
+      width: clamp(44px, 11vw, 54px);
+      height: clamp(44px, 11vw, 54px);
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid #16a34a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .emblem-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .system-title {
+      font-size: clamp(15px, 4vw, 18.5px);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .system-subtitle {
+      font-size: clamp(12.5px, 3.3vw, 15px);
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: 0.4px;
+      color: rgba(255, 255, 255, 0.94);
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Login Card */
+    .login-card {
+      width: 100%;
+      border-radius: 22px;
+      padding: clamp(22px, 5.5vw, 28px) clamp(18px, 5vw, 22px);
+      background: linear-gradient(
+        180deg,
+        rgba(147, 186, 252, 0.62) 0%,
+        rgba(176, 206, 254, 0.72) 55%,
+        rgba(196, 219, 255, 0.78) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(4, 24, 78, 0.25);
+      z-index: 2;
+      margin: auto 0;
+    }
+
+    .card-heading {
+      font-size: clamp(22px, 5.8vw, 26px);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: clamp(12px, 3.1vw, 13.5px);
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 18px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .input-control {
+      width: 100%;
+      height: clamp(46px, 12vw, 52px);
+      border: none;
+      border-radius: 12px;
+      background-color: #eef1f6;
+      color: #1f2937;
+      font-size: clamp(14px, 3.8vw, 16px);
+      padding: 0 16px;
+      outline: none;
+      transition: box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .input-control::placeholder {
+      color: #6b7280;
+      font-weight: 400;
+    }
+
+    .input-control:focus {
+      background-color: #ffffff;
+      box-shadow: 0 0 0 2.5px rgba(0, 102, 178, 0.45);
+    }
+
+    .btn-submit {
+      display: block;
+      margin: 18px auto 0;
+      min-width: 170px;
+      height: clamp(44px, 11.5vw, 48px);
+      padding: 0 28px;
+      border: none;
+      border-radius: 10px;
+      background-color: var(--btn-bg);
+      color: var(--font-color);
+      font-size: clamp(14px, 3.6vw, 15.5px);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--btn-bg-hover);
+    }
+
+    .btn-submit:active {
+      background-color: var(--btn-bg-active);
+      transform: scale(0.98);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 1.4;
+      text-align: center;
+      min-height: 18px;
+      color: #fff1f2;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer-credit {
+      text-align: center;
+      font-size: clamp(9.5px, 2.5vw, 11px);
+      letter-spacing: 0.8px;
+      color: rgba(255, 255, 255, 0.88);
+      text-transform: uppercase;
+      z-index: 2;
+      padding-top: 8px;
+    }
+
+    /* Post-login Role Workspace View */
+    .workspace-view {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      z-index: 3;
+      gap: 16px;
+    }
+
+    .workspace-view.active {
+      display: flex;
+    }
+
+    .login-view.hidden {
+      display: none;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background-color: var(--btn-bg);
+      color: var(--font-color);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-logout {
+      margin-top: 14px;
+      width: 100%;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 10px;
+      background: rgba(0, 102, 178, 0.35);
+      color: var(--font-color);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-wrapper">
+    <main class="screen-frame" aria-label="Login Screen 1179x2556">
+      <!-- LOGIN VIEW -->
+      <section id="loginView" class="login-view" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+        <header class="brand-section">
+          <p class="tagline">Moving the Heart</p>
+          <div class="logo-row">
+            <span class="rohto-wordmark">ROHTO</span>
+            <div class="emblem-box" title="ROHTO Emblem">
+              <!-- Place Rohto Logo.png at ./assets/rohto-logo.png in GitHub repo -->
+              <img
+                src="./assets/rohto-logo.png"
+                alt="ROHTO Logo"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <span style="display:none; color:#0066b2; font-weight:800; font-size:11px;">RM</span>
+            </div>
+          </div>
+          <h1 class="system-title">ROHTO-MENTHOLATUM (MYANMAR)</h1>
+          <p class="system-subtitle">SALES TEAM MANAGEMENT SYSTEM</p>
+        </header>
+
+        <form id="loginForm" class="login-card" novalidate>
+          <h2 class="card-heading">Login</h2>
+          <p class="card-sub">Login To Use Your Username &amp; Password</p>
+
+          <div class="field-group">
+            <input
+              id="usernameInput"
+              name="username"
+              type="text"
+              class="input-control"
+              placeholder="Username"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <input
+              id="passwordInput"
+              name="password"
+              type="password"
+              class="input-control"
+              placeholder="Password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <button id="loginBtn" type="submit" class="btn-submit">Login To System</button>
+          <p id="statusMsg" class="status-msg" role="alert"></p>
+        </form>
+
+        <footer class="footer-credit">REFLECT YOUR IMAGINE DESIGN STUDIO</footer>
+      </section>
+
+      <!-- ROLE ROUTED VIEW (BA / Sales Team / Admin) -->
+      <section id="workspaceView" class="workspace-view">
+        <header class="brand-section" style="margin-top: 8px;">
+          <p class="tagline">Moving the Heart</p>
+          <h1 class="system-title">ROHTO-MENTHOLATUM (MYANMAR)</h1>
+          <p class="system-subtitle">SALES TEAM MANAGEMENT SYSTEM</p>
+        </header>
+
+        <div class="login-card">
+          <span id="roleBadge" class="role-badge">ROLE</span>
+          <h2 id="welcomeTitle" class="card-heading">Welcome</h2>
+          <p id="roleDesc" class="card-sub"></p>
+          <div id="roleContent" style="font-size:14px; line-height:1.5; color:#ffffff;"></div>
+          <button id="logoutBtn" type="button" class="btn-logout">Logout</button>
+        </div>
+
+        <footer class="footer-credit">REFLECT YOUR IMAGINE DESIGN STUDIO</footer>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Replace with your deployed Google Apps Script Web App URL
+    const APPS_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+
+    const loginView = document.getElementById("loginView");
+    const workspaceView = document.getElementById("workspaceView");
+    const loginForm = document.getElementById("loginForm");
+    const usernameInput = document.getElementById("usernameInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const loginBtn = document.getElementById("loginBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    const roleBadge = document.getElementById("roleBadge");
+    const welcomeTitle = document.getElementById("welcomeTitle");
+    const roleDesc = document.getElementById("roleDesc");
+    const roleContent = document.getElementById("roleContent");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    function renderRoleWorkspace(user) {
+      loginView.style.display = "none";
+      workspaceView.classList.add("active");
+
+      roleBadge.textContent = user.role;
+      welcomeTitle.textContent = `Welcome, ${user.name}`;
+
+      if (user.role === "BA") {
+        roleDesc.textContent = "Beauty Advisor (BA) Portal";
+        roleContent.innerHTML = "<p>BA Workspace ready. Next step: Counter / Daily Report / Tester modules.</p>";
+      } else if (user.role === "Sales Team") {
+        roleDesc.textContent = "Sales Team Portal";
+        roleContent.innerHTML = "<p>Sales Team Workspace ready. Next step: Field Visits / Orders / Coverage modules.</p>";
+      } else if (user.role === "Admin") {
+        roleDesc.textContent = "System Administrator Portal";
+        roleContent.innerHTML = "<p>Admin Workspace ready. Next step: User Management / Reports / Master Data modules.</p>";
+      }
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusMsg.textContent = "";
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      if (!username || !password) {
+        statusMsg.textContent = "Username နှင့် Password ထည့်သွင်းပါ။";
+        return;
+      }
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+        statusMsg.textContent = "Apps Script Web App URL ကို ထည့်သွင်းရန် လိုအပ်ပါသည်။";
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Logging in...";
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "login",
+            username,
+            password
+          })
+        });
+
+        const data = await res.json();
+
+        if (!data.ok || !data.user) {
+          statusMsg.textContent = data.message || "Login မအောင်မြင်ပါ။";
+          return;
+        }
+
+        sessionStorage.setItem("rohto_session_user", JSON.stringify(data.user));
+        renderRoleWorkspace(data.user);
+      } catch (err) {
+        statusMsg.textContent = "Server နှင့် ချိတ်ဆက်ရာတွင် အမှားဖြစ်ပွားပါသည်။";
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Login To System";
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      sessionStorage.removeItem("rohto_session_user");
+      passwordInput.value = "";
+      statusMsg.textContent = "";
+      workspaceView.classList.remove("active");
+      loginView.style.display = "flex";
+    });
+
+    // Restore active session if present
+    const savedUser = sessionStorage.getItem("rohto_session_user");
+    if (savedUser) {
+      try {
+        renderRoleWorkspace(JSON.parse(savedUser));
+      } catch (_) {
+        sessionStorage.removeItem("rohto_session_user");
+      }
+    }
+  </script>
+</body>
+</html>
