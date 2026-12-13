@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROHTO-MENTHOLATUN (MYANMAR) - Sales Team Management System</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #071b33;
+      font-family: Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .scale-box {
+      transform-origin: center center;
+      will-change: transform;
+      flex-shrink: 0;
+    }
+
+    /* Shared Canvas & Form Styles */
+    .screen-canvas {
+      position: relative;
+      background: linear-gradient(155deg, #005596 0%, #0084c7 55%, #003966 100%);
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    .bg-layer {
+      position: absolute;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .logo-layer {
+      position: absolute;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .login-card {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.70);
+      backdrop-filter: blur(8px);
+      border-radius: 50px;
+    }
+
+    .login-title {
+      position: absolute;
+      color: white;
+      font-size: 48px;
+      font-family: Helvetica, sans-serif;
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      word-wrap: break-word;
+    }
+
+    .login-subtitle {
+      position: absolute;
+      color: white;
+      font-size: 32px;
+      font-family: Helvetica, sans-serif;
+      font-weight: 400;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      word-wrap: break-word;
+    }
+
+    .input-wrap {
+      width: 953px;
+      height: 150px;
+      position: absolute;
+      background: rgba(255, 255, 255, 0.90);
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      border: 3px solid transparent;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .input-wrap:focus-within {
+      border-color: #0066b2;
+      box-shadow: 0 0 0 6px rgba(0, 102, 178, 0.18);
+      background: rgba(255, 255, 255, 0.98);
+    }
+
+    .form-control {
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #565656;
+      font-size: 48px;
+      font-family: Helvetica, sans-serif;
+      font-weight: 400;
+    }
+
+    .form-control:focus {
+      color: #1f2937;
+    }
+
+    .form-control::placeholder {
+      color: #565656;
+      font-size: 48px;
+      font-family: Helvetica, sans-serif;
+      font-weight: 400;
+      opacity: 1;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: #565656;
+      font-size: 30px;
+      font-family: Helvetica, sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 12px 18px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+
+    .toggle-btn:hover {
+      background: rgba(0, 102, 178, 0.12);
+      color: #0066b2;
+    }
+
+    .login-btn {
+      width: 500px;
+      height: 150px;
+      position: absolute;
+      background: rgba(0, 102, 178, 0.90);
+      border: none;
+      border-radius: 25px;
+      color: white;
+      font-size: 40px;
+      font-family: Helvetica, sans-serif;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .login-btn:hover:not(:disabled) {
+      background: rgba(0, 84, 148, 0.98);
+      transform: translateY(-2px);
+    }
+
+    .login-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .login-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .status-text {
+      width: 953px;
+      position: absolute;
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.35;
+      min-height: 44px;
+    }
+
+    .status-error {
+      color: #b91c1c;
+    }
+
+    .status-info {
+      color: #004b87;
+    }
+
+    .studio-credit {
+      position: absolute;
+      text-align: center;
+      color: white;
+      font-size: 24px;
+      font-family: Helvetica, sans-serif;
+      font-weight: 400;
+      word-wrap: break-word;
+    }
+
+    /* Mobile Base Layout: 1179 x 2556 */
+    .screen-canvas.mode-mobile {
+      width: 1179px;
+      height: 2556px;
+    }
+
+    .mode-mobile .bg-layer {
+      width: 1179px;
+      height: 2556px;
+      left: 0;
+      top: 0;
+    }
+
+    .mode-mobile .logo-layer {
+      width: 509px;
+      height: 181px;
+      left: 335px;
+      top: 369px;
+    }
+
+    .mode-mobile .company-name {
+      left: 166px;
+      top: 674px;
+      position: absolute;
+      color: white;
+      font-size: 48px;
+      font-family: Helvetica, sans-serif;
+      font-weight: 700;
+      word-wrap: break-word;
+    }
+
+    .mode-mobile .system-name {
+      left: 264px;
+      top: 761px;
+      position: absolute;
+      text-align: center;
+      color: white;
+      font-size: 36px;
+      font-family: Helvetica, sans-serif;
+      font-weight: 400;
+      word-wrap: break-word;
+    }
+
+    .mode-mobile .login-card {
+      width: 1100px;
+      height: 1090px;
+      left: 40px;
+      top: 1080px;
+    }
+
+    .mode-mobile .login-title {
+      left: 126px;
+      top: 1149px;
+    }
+
+    .mode-mobile .login-subtitle {
+      left: 126px;
+      top: 1219px;
+    }
+
+    .mode-mobile .username-wrap {
+      left: 113px;
+      top: 1345px;
+    }
+
+    .mode-mobile .password-wrap {
+      left: 113px;
+      top: 1578px;
+    }
+
+    .mode-mobile .login-btn {
+      left: 340px;
+      top: 1837px;
+    }
+
+    .mode-mobile .status-text {
+      left: 113px;
+      top: 2015px;
+    }
+
+    .mode-mobile .studio-credit {
+      left: 345px;
+      top: 2471px;
+    }
+
+    /* Desktop Layout: 3840 x 2160 */
+    .screen-canvas.mode-desktop {
+      width: 3840px;
+      height: 2160px;
+    }
+
+    .mode-desktop .bg-layer {
+      width: 2160px;
+      height: 3840px;
+      left: 0;
+      top: 2160px;
+      transform: rotate(-90deg);
+      transform-origin: top left;
+    }
+
+    .mode-desktop .logo-layer {
+      width: 957.38px;
+      height: 340.08px;
+      left: 704px;
+      top: 688px;
+    }
+
+    .mode-desktop .company-name {
+      width: 2060px;
+      height: 134px;
+      left: 153px;
+      top: 1261px;
+      position: absolute;
+      text-align: center;
+      color: white;
+      font-size: 96px;
+      font-family: Helvetica, sans-serif;
+      font-weight: 700;
+      word-wrap: break-word;
+    }
+
+    .mode-desktop .system-name {
+      width: 1225.70px;
+      height: 77.08px;
+      left: 570px;
+      top: 1394.92px;
+      position: absolute;
+      text-align: center;
+      color: white;
+      font-size: 64px;
+      font-family: Helvetica, sans-serif;
+      font-weight: 400;
+      word-wrap: break-word;
+    }
+
+    .mode-desktop .login-card {
+      width: 1100px;
+      height: 1090px;
+      left: 2385px;
+      top: 535px;
+    }
+
+    .mode-desktop .login-title {
+      left: 2471px;
+      top: 604px;
+    }
+
+    .mode-desktop .login-subtitle {
+      left: 2471px;
+      top: 674px;
+    }
+
+    .mode-desktop .username-wrap {
+      left: 2458px;
+      top: 800px;
+    }
+
+    .mode-desktop .password-wrap {
+      left: 2458px;
+      top: 1033px;
+    }
+
+    .mode-desktop .login-btn {
+      left: 2685px;
+      top: 1292px;
+    }
+
+    .mode-desktop .status-text {
+      left: 2458px;
+      top: 1475px;
+    }
+
+    .mode-desktop .studio-credit {
+      left: 1676px;
+      top: 2082px;
+    }
+
+    /* Logged-in Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 18, 40, 0.78);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      color: #111827;
+      max-width: 460px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-card h2 {
+      margin: 0 0 10px;
+      color: #0066b2;
+      font-size: 24px;
+    }
+
+    .modal-card p {
+      margin: 0 0 24px;
+      color: #4b5563;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .logout-btn {
+      background: #0066b2;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <div class="scale-box" id="scaleBox">
+      <form class="screen-canvas mode-mobile" id="loginForm" novalidate>
+        <img
+          class="bg-layer"
+          id="bgImg"
+          src="https://placehold.co/1179x2556"
+          alt="Background"
+          onerror="this.style.display='none'"
+        />
+        <img
+          class="logo-layer"
+          id="logoImg"
+          src="https://placehold.co/509x181"
+          alt="Rohto Logo"
+          onerror="this.style.display='none'"
+        />
+
+        <div class="company-name">ROHTO-MENTHOLATUN (MYANMAR)</div>
+        <div class="system-name">SALES TEAM MANAGEMENT SYSTEM</div>
+
+        <div class="login-card"></div>
+
+        <div class="login-title">Login</div>
+        <div class="login-subtitle">Sign In To Use Your Username &amp; Password</div>
+
+        <div class="input-wrap username-wrap">
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="form-control"
+            placeholder="Username"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="input-wrap password-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            placeholder="Password"
+            autocomplete="current-password"
+            required
+          />
+          <button
+            type="button"
+            class="toggle-btn"
+            id="togglePassword"
+            aria-label="Show or hide password"
+          >
+            SHOW
+          </button>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn">Login To System</button>
+
+        <div class="status-text" id="statusText" role="alert" aria-live="polite"></div>
+
+        <div class="studio-credit">REFLECT YOUR IMAGINE DESIGN STUDIO</div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <h2>Login Successful</h2>
+      <p id="modalMessage">Welcome to Sales Team Management System.</p>
+      <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <script>
+    const MOBILE_W = 1179;
+    const MOBILE_H = 2556;
+    const DESKTOP_W = 3840;
+    const DESKTOP_H = 2160;
+    const BREAKPOINT_W = 1024;
+
+    const scaleBox = document.getElementById("scaleBox");
+    const loginForm = document.getElementById("loginForm");
+    const bgImg = document.getElementById("bgImg");
+    const logoImg = document.getElementById("logoImg");
+
+    function applyResponsiveLayout() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const isDesktop = vw >= BREAKPOINT_W;
+
+      if (isDesktop) {
+        loginForm.classList.remove("mode-mobile");
+        loginForm.classList.add("mode-desktop");
+        bgImg.src = "Background.jpg";
+        logoImg.src = "RohtoLogo.png";
+        const scale = Math.min(vw / DESKTOP_W, vh / DESKTOP_H);
+        scaleBox.style.transform = `scale(${scale})`;
+      } else {
+        loginForm.classList.remove("mode-desktop");
+        loginForm.classList.add("mode-mobile");
+        bgImg.src = "https://placehold.co/1179x2556";
+        logoImg.src = "https://placehold.co/509x181";
+        const scale = Math.min(vw / MOBILE_W, vh / MOBILE_H);
+        scaleBox.style.transform = `scale(${scale})`;
+      }
+    }
+
+    applyResponsiveLayout();
+    window.addEventListener("resize", applyResponsiveLayout);
+
+    // Password Show / Hide
+    const passwordInput = document.getElementById("password");
+    const togglePasswordBtn = document.getElementById("togglePassword");
+
+    togglePasswordBtn.addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      togglePasswordBtn.textContent = isHidden ? "HIDE" : "SHOW";
+    });
+
+    // Login Form Logic
+    const usernameInput = document.getElementById("username");
+    const statusText = document.getElementById("statusText");
+    const loginBtn = document.getElementById("loginBtn");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalMessage = document.getElementById("modalMessage");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    function setStatus(msg, type) {
+      statusText.textContent = msg;
+      statusText.className = "status-text " + (type ? `status-${type}` : "");
+    }
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username && !password) {
+        setStatus("Please enter Username and Password.", "error");
+        usernameInput.focus();
+        return;
+      }
+      if (!username) {
+        setStatus("Please enter Username.", "error");
+        usernameInput.focus();
+        return;
+      }
+      if (!password) {
+        setStatus("Please enter Password.", "error");
+        passwordInput.focus();
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Signing In...";
+      setStatus("Signing in...", "info");
+
+      setTimeout(() => {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Login To System";
+
+        if (password.length < 4) {
+          setStatus("Password must be at least 4 characters.", "error");
+          passwordInput.focus();
+          return;
+        }
+
+        setStatus("", "");
+        modalMessage.textContent = `Welcome, ${username}! You are signed in to Sales Team Management System.`;
+        modalBackdrop.classList.add("active");
+      }, 400);
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      modalBackdrop.classList.remove("active");
+      loginForm.reset();
+      passwordInput.type = "password";
+      togglePasswordBtn.textContent = "SHOW";
+      setStatus("Logged out.", "info");
+    });
+  </script>
+</body>
+</html>
