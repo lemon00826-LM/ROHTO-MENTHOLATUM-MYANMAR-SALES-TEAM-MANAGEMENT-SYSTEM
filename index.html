@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- 👇 viewport-fit=cover ထည့်ထားသဖြင့် Mobile Noti Area (Notch) အထိ Background အပြည့်ရောက်ပါမည် -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>ROHTO-MENTHOLATUN (MYANMAR) - Sales Team Management System</title>
+  <style>
+    /* =========================================
+       RESET & TYPOGRAPHY (Helvetica 400 & 700 Only)
+    ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Helvetica;
+      font-weight: 400;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: #1a365d;
+    }
+
+    /* =========================================
+       MAIN CONTAINER (Full Edge-to-Edge + Notch Support)
+    ========================================= */
+    .app-container {
+      position: fixed;
+      inset: 0; /* top: 0, right: 0, bottom: 0, left: 0 (Noti Area အထိ အပြည့်ယူသည်) */
+      width: 100%;
+      height: 100%;
+      /* Mobile Background Image */
+      background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.3)), 
+                        url('Background.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      /* Safe Area Inset ပါ ထည့်တွက်ထားသဖြင့် Noti Bar အောက်သို့ စာသားများ မရောက်စေပါ */
+      padding-top: calc(env(safe-area-inset-top) + clamp(24px, 5vh, 50px));
+      padding-bottom: calc(env(safe-area-inset-bottom) + clamp(16px, 3vh, 30px));
+      padding-left: 20px;
+      padding-right: 20px;
+      overflow: hidden;
+    }
+
+    /* Main Content Wrapper */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      max-width: 400px;
+      padding-top: clamp(16px, 4.5vh, 55px);
+      gap: clamp(32px, 7.5vh, 110px);
+    }
+
+    /* =========================================
+       BRANDING SECTION (Mobile Top)
+    ========================================= */
+    .brand-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: white;
+      width: 100%;
+    }
+
+    .company-logo {
+      width: clamp(160px, 45vw, 200px);
+      height: auto;
+      max-height: 71px;
+      object-fit: contain;
+      margin-bottom: clamp(14px, 2.4vh, 23px);
+    }
+
+    .company-title {
+      color: white;
+      font-size: clamp(17px, 4.5vw, 20px);
+      font-weight: 700; /* Helvetica Bold */
+      line-height: 1.15;
+      margin-bottom: 3px;
+      word-wrap: break-word;
+    }
+
+    .system-subtitle {
+      color: white;
+      font-size: clamp(13px, 3.6vw, 16px);
+      font-weight: 400; /* Helvetica Regular */
+      line-height: 1.2;
+      word-wrap: break-word;
+    }
+
+    /* =========================================
+       LOGIN CARD (Mobile: 400x360, Radius 10px)
+    ========================================= */
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(245, 245, 247, 0.70);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 10px;
+      padding: clamp(18px, 2.4vh, 23px) 15px clamp(20px, 3vh, 29px);
+    }
+
+    .login-header {
+      padding-left: 8px;
+      margin-bottom: clamp(16px, 2.5vh, 25px);
+    }
+
+    .login-title {
+      color: white;
+      font-size: clamp(18px, 4.5vw, 20px);
+      font-weight: 700; /* Helvetica Bold */
+      margin-bottom: 5px;
+    }
+
+    .login-subtitle {
+      color: white;
+      font-size: 12px;
+      font-weight: 400; /* Helvetica Regular */
+    }
+
+    /* Form Inputs */
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(16px, 3.2vh, 31px);
+    }
+
+    .input-field {
+      width: 100%;
+      height: clamp(48px, 6.3vh, 60px);
+      background: rgba(255, 255, 255, 0.90);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 0 20px;
+      font-size: clamp(16px, 4vw, 20px);
+      font-weight: 400; /* Helvetica Regular */
+      color: #333333;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .input-field::placeholder {
+      color: #AAAAAA;
+      font-size: clamp(16px, 4vw, 20px);
+      font-weight: 400; /* Helvetica Regular */
+    }
+
+    .input-field:focus {
+      background: #FFFFFF;
+      border-color: rgba(0, 102, 178, 0.90);
+    }
+
+    /* Submit Button (Mobile: 210x60) */
+    .btn-login {
+      width: 210px;
+      height: clamp(48px, 6.3vh, 60px);
+      background: rgba(0, 102, 178, 0.90);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: clamp(17px, 4vw, 20px);
+      font-weight: 700; /* Helvetica Bold */
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-login:hover {
+      background: rgba(0, 88, 155, 1);
+    }
+
+    .btn-login:active {
+      transform: scale(0.98);
+    }
+
+    /* =========================================
+       FOOTER / POWER BY SECTION (Mobile: Column, 80x19)
+    ========================================= */
+    .footer-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .power-by-text {
+      color: white;
+      font-size: 6px;
+      font-weight: 400; /* Helvetica Regular */
+      text-align: center;
+    }
+
+    .power-by-logo {
+      width: 80px;
+      height: 19px;
+      object-fit: contain;
+    }
+
+    /* =========================================
+       DESKTOP RESPONSIVE (1024px & Above)
+    ========================================= */
+    @media (min-width: 1024px) {
+      .app-container {
+        /* Desktop Background Image */
+        background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.3)), 
+                          url('BackgroundDesktop.jpg');
+        padding: 3vh 6vw 2.3vh;
+      }
+
+      /* 👇 ညာဘက်ကပ်နေခြင်းကို ဖြေရှင်းရန် Center + Balanced Gap သုံးထားပါသည် */
+      .main-content {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding-top: 0;
+        width: 100%;
+        max-width: 2200px;
+        gap: clamp(60px, 8vw, 180px);
+      }
+
+      /* Left Brand Area */
+      .brand-section {
+        flex: 0 1 auto;
+        width: auto;
+        max-width: 52%;
+      }
+
+      .company-logo {
+        width: clamp(260px, 19.5vw, 500px);
+        max-height: 178px;
+        margin-bottom: clamp(32px, 8vh, 120px);
+      }
+
+      .company-title {
+        font-size: clamp(24px, 1.85vw, 48px);
+        margin-bottom: clamp(8px, 1.2vh, 16px);
+        white-space: nowrap;
+      }
+
+      .system-subtitle {
+        font-size: clamp(18px, 1.5vw, 40px);
+        white-space: nowrap;
+      }
+
+      /* Right Login Card (Desktop: 700x629.65, Radius 15px) */
+      .login-card {
+        flex: 0 1 auto;
+        width: clamp(420px, 28vw, 700px);
+        max-width: 700px;
+        border-radius: 15px;
+        padding: clamp(24px, 2.9vh, 41.5px) clamp(20px, 1.2vw, 26.4px) clamp(26px, 3.2vh, 45.7px);
+      }
+
+      .login-header {
+        padding-left: clamp(8px, 0.6vw, 14px);
+        margin-bottom: clamp(18px, 3.2vh, 46px);
+      }
+
+      .login-title {
+        font-size: clamp(22px, 1.25vw, 32px);
+        margin-bottom: 6px;
+      }
+
+      .login-subtitle {
+        font-size: clamp(13px, 0.75vw, 16px);
+      }
+
+      .login-form {
+        gap: clamp(18px, 3.8vh, 54.5px);
+      }
+
+      .input-field {
+        height: clamp(54px, 7.2vh, 104.65px);
+        border-radius: 15px;
+        padding: 0 clamp(20px, 1.4vw, 35.18px);
+        font-size: clamp(16px, 1vw, 24px);
+      }
+
+      .input-field::placeholder {
+        font-size: clamp(16px, 1vw, 24px);
+      }
+
+      .btn-login {
+        width: clamp(220px, 14.4vw, 367.59px);
+        height: clamp(54px, 7.2vh, 104.65px);
+        border-radius: 15px;
+        font-size: clamp(18px, 1.25vw, 32px);
+      }
+
+      /* Footer Desktop: Horizontal Row (Power By 14px + Logo 140x34) */
+      .footer-section {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .power-by-text {
+        font-size: 14px;
+      }
+
+      .power-by-logo {
+        width: 140px;
+        height: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Main Layout -->
+    <main class="main-content">
+      
+      <!-- Brand & System Title Section -->
+      <section class="brand-section">
+        <img class="company-logo" src="RohtoLogo.png">
+        <h1 class="company-title">ROHTO-MENTHOLATUN (MYANMAR)</h1>
+        <p class="system-subtitle">SALES TEAM MANAGEMENT SYSTEM</p>
+      </section>
+
+      <!-- Login Form Card -->
+      <section class="login-card">
+        <div class="login-header">
+          <h2 class="login-title">Login</h2>
+          <p class="login-subtitle">Sign In To Use Your Username & Password</p>
+        </div>
+
+        <form class="login-form" onsubmit="handleLogin(event)">
+          <input 
+            type="text" 
+            class="input-field" 
+            placeholder="Username" 
+            required 
+            autocomplete="username"
+          >
+          <input 
+            type="password" 
+            class="input-field" 
+            placeholder="Password" 
+            required 
+            autocomplete="current-password"
+          >
+          <button type="submit" class="btn-login">Login To System</button>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- Footer Power By Section -->
+    <footer class="footer-section">
+      <span class="power-by-text">Power By</span>
+      <img class="power-by-logo" src="ReflectsLogo.png">
+    </footer>
+
+  </div>
+
+  <script>
+    function handleLogin(event) {
+      event.preventDefault();
+      alert("Login Submitted");
+    }
+  </script>
+
+</body>
+</html>
